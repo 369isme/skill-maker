@@ -1,44 +1,44 @@
-# Skill Maker — Turning a Routine You Repeat into a Skill That Fires on Time
+# Skill Workshop
 
-How to package a repeated agent routine as a skill: a trigger written
-in the language of the request, ordered steps with approval gates,
-boundaries that prevent the expensive mistakes, and tests that prove
-the skill fires when it should — and stays quiet when it should not.
+Package a repeated agent routine as a skill: a trigger in
+request language, ordered steps with approval gates, boundaries
+blocking costly mistakes, trigger tests in both directions, and
+evals scoring output quality across revisions.
 
-## Why package a routine at all
+## How to use
 
-Explaining the same workflow in every session wastes the user's time
-and drifts a little each time. A skill freezes the proven version:
-inputs, step order, what needs approval, what must never be invented.
-It is worth doing when a routine repeats, when a public or paid action
-needs a gate, or when an existing skill triggers badly. One-off tasks
-are better served by a good prompt.
+1. Install a folder as a skill, or paste `SKILL.md` into a chat.
+2. Bring raw material: user words for a task, a good output
+   example, a bad one, tools involved, human approval points.
+3. Draft trigger, steps, and boundaries in workshop order.
+4. Run trigger tests and a small eval set; record scores.
+5. Run a workflow once on a real small task before shipping.
 
-## Using it to draft a new skill
+Example prompt: "Turn my clip-and-post routine into a skill.
+Approval before posting is mandatory. Include trigger tests
+and eval cases, and show scores before calling it finished."
 
-Copy `SKILL.md` into a Muse conversation, or install this folder as a
-skill in Muse, Claude, ChatGPT, Gemini, or Cursor. Bring the raw
-material: the user's own words for the task, a good output example, a
-bad one, and the points where a human must say yes. Expect trigger
-tests in both directions before the skill is called finished.
+## Main functions
 
-## The auto-clip routine, packaged
+- Decide if a routine earns a skill folder or stays a prompt.
+- Write a sharp trigger description separating neighbor skills.
+- Order steps: cheap checks first, costly actions last.
+- Place approval gates and never-invent boundaries in flow.
+- Keep `SKILL.md` thin; push bulk into reference files.
+- Add original worked, near-miss, and failure examples.
+- Test triggering in both directions, borderline case included.
+- Build eval sets with rubrics, pressure cases, regression checks.
+- Iterate one variable at a time; rerun tests after each edit.
+- Ship with an honest report: tested, unproven, open gaps.
 
-Clipping strong moments from a long video and preparing posts becomes
-a skill whose steps run intake, moment selection, captioning, titles,
-and an approval gate before anything is scheduled. Its boundaries say
-clips never post without approval and statistics are never invented.
-The same pattern packages each job in an agent team, so handovers stop
-needing the house rules re-explained.
+## Honest limits
 
-## Where the idea came from
+- Evals need real runs; a workshop cannot score unrun cases.
+- Trigger behavior varies by agent runtime; retest per runtime.
+- A skill cannot grant tools or permissions a runtime lacks.
+- Publishing to a repo or catalog needs separate user approval.
 
-This is a clean rewrite in original words, developed for Muse work —
-video, the AkunHub app, social content, and agent routines. It is not
-a copy of the original skill. The source is named in `CREDITS.md`, and
-renaming the skill does not erase that origin.
+## Source and license
 
-## Permission to reuse
-
-MIT — see `LICENSE`. If you adapt the skill further, keep the credit
-file attached so the lineage stays visible.
+See `CREDITS.md` for inspiration credit. Package license: MIT,
+see `LICENSE` in a repo root when present.

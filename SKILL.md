@@ -1,137 +1,250 @@
 ---
-name: 'skill-maker'
-description: 'Package a repeated agent routine into a skill with a sharp trigger, ordered steps, honest boundaries, and trigger tests'
+name: skill-maker
+description: 'Design, write, test, and improve agent skills. Use when packaging a repeated routine as a skill, fixing a skill firing on wrong tasks or never firing, writing a trigger description, or running skill evals.'
 ---
 
-# Skill Maker — Turning a Routine You Repeat into a Skill That Fires on Time
+# Skill Workshop
+A skill is a promise: when a certain kind of task appears, here is a
+proven way to handle it. Workshop work turns a repeated routine into a
+folder an agent session can follow cold, with a sharp trigger, ordered
+steps, honest boundaries, and proof from real runs.
 
-A skill is a promise: when this kind of task appears, here is the
-proven way to do it. This skill is for writing that promise down so
-another agent session — or another AI entirely — can keep it without
-being re-taught from zero.
+Credit for inspiration sits in `CREDITS.md`. Wording here is fresh.
 
-The wording here is an original rewrite for Muse work. The source it
-learned from is credited in `CREDITS.md`.
+## When a routine earns a folder
+- A multi-step routine has needed explaining more vs twice.
+- A workflow carries approval gates: posting publicly, spending
+  money, sending messages, installing software, deleting data.
+- A current skill fires on wrong tasks, or never fires at all.
+- A reference skill needs a clean rewrite under a fresh name,
+  with credit kept and examples replaced by original ones.
+- A team of agents needs shared house rules in one place.
 
-## A skill earns its folder when work repeats
+One-off tasks need no skill. A good prompt beats a folder used once
+and left to rot. Say so plainly when a request is one-off.
 
-- The same multi-step routine has been explained more than twice.
-- A workflow has approval gates that must never be skipped, such as
-  posting publicly, spending money, or installing software.
-- An existing skill fires on the wrong tasks, or never fires at all.
-- A reference skill is being cleanly rewritten under a new name, with
-  credit kept and examples replaced by original ones.
-- One-off tasks do not need skills. A good prompt beats a folder that
-  will be used once and then rot.
+## Raw material first
 
-Gather the raw material first: the user's own words for the task,
-examples of good and bad output, the tools involved, and the points
-where a human must say yes. Writing from memory alone produces a
-skill that describes an idealised routine nobody actually follows.
+Collect before drafting:
 
-## Start from the sentence that should trigger it
+1. User words for a task, verbatim if possible.
+2. One good output example and one bad output example.
+3. Tools, files, accounts, and data sources involved.
+4. Points where a human must say yes.
+5. Failure stories: what went wrong in past runs.
+6. Language rules, for example GitHub docs in English while
+   app interfaces stay in Bahasa Indonesia.
 
-The description field is the trigger, so write it in the language of
-the request, not the language of the solution. "Clip the best moments
-from a long video and prepare them for posting" fires; "advanced
-media pipeline orchestration" does not. Name the task, the inputs,
-and the outcome in one or two sentences, and keep neighbouring skills
-in mind: if two descriptions could match the same request, sharpen
-both until they separate cleanly.
+Writing from memory alone yields an idealized routine nobody actually
+follows. Ground a draft in real runs and real words.
 
-The folder name, the YAML `name`, and the H1 should agree. Quote the
-YAML name so parsers never guess at it, and keep the description a
-single parseable string.
+## Workflow
 
-## Boundaries are part of the instructions
+### 1. Write a trigger sentence first
 
-Steps tell an agent what to do; boundaries tell it what never to do,
-and the second list prevents the expensive failures. State plainly:
-what needs approval before it happens, what must never be invented
-(prices, account status, statistics, permissions), what stays private,
-and which language rules apply where — for this user's work, GitHub
-documentation in English while app interfaces stay in Bahasa
-Indonesia. A boundary written once in the skill saves a correction in
-every future session.
+A `description` field is a trigger, so phrase it in request
+language, not solution language.
 
-Order the steps so cheap checks come before expensive actions:
-confirm inputs, draft, get approval, then publish, send, pay, or
-install. If a step can fail, say what the fallback is and when to
-stop and report instead of improvising.
+Weak: "Advanced media pipeline orchestration."
+Strong: "Cut strong moments from long video, add captions,
+prepare titles, and hold posts for approval."
 
-## Keep the centre thin, push bulk to references
+Rules:
 
-`SKILL.md` holds the trigger, the ordered workflow, the boundaries,
-and the checks — the part every run needs. Long templates, format
-specs, and catalogues belong in reference files that load only when
-the task reaches for them. A bloated centre file taxes every trigger
-and buries the steps that matter; a starved one forces the agent to
-guess. When in doubt, ask whether a paragraph changes behaviour on
-every run. If not, it is reference material.
+- Name task, inputs, and outcome in one or two sentences.
+- Add "Use when..." phrasing with concrete request shapes.
+- Check neighbor skills. If two descriptions match one request,
+  sharpen both until each owns a distinct slice.
+- Folder name, YAML `name`, and H1 should agree in spirit.
+  Quote YAML name values so parsers never guess.
+- Keep a description as one parseable string, no line breaks
+  inside a quoted value unless YAML folding is deliberate.
 
-## Examples teach faster than adjectives
+### 2. Draft steps in run order
 
-Include at least one worked example with real-shaped inputs and the
-exact output expected, plus one near-miss that should not trigger the
-skill. Examples must be original or properly credited — never lifted
-wholesale from the source skill. Tie the example to work the user
-actually does; an example about their accounts, videos, or app teaches
-the agent their standards, not just the format.
+Order steps so cheap checks come before costly actions:
 
-## Test the trigger both ways
+1. Confirm inputs and scope.
+2. Read current state from a live source.
+3. Draft or prepare a change.
+4. Show a preview and collect approval.
+5. Publish, send, pay, install, or delete.
+6. Verify a final state and report evidence.
 
-Before calling a skill finished, run it against prompts: three that
-should fire it, three that should not, and one awkward borderline
-case. Check that the YAML frontmatter parses, every referenced file
-exists, and no step claims a result that was only queued or assumed.
-Then run the workflow once on a small real task and fix what the run
-exposes; a skill that has never been executed is a hypothesis.
+Each step names inputs, action, output, and a stop condition.
+If a step can fail, name a fallback and a point where work
+stops and reports instead of improvising.
+
+### 3. Write boundaries as first-class content
+
+Steps say what to do; boundaries say what never happens. Expensive
+failures usually come from a missing boundary.
+
+State plainly:
+
+- Actions needing approval, named one by one.
+- Facts never invented: prices, account status, statistics,
+  permissions, dates, confirmation codes.
+- Private data handling: what stays local, what may be shared,
+  and with whom.
+- Language rules per surface, for example English on GitHub,
+  Bahasa Indonesia in app UI, user language in chat replies.
+- Hard stops: rate limits, login walls, unknown submit outcomes.
+
+Place each approval gate inside a flow at an exact step. A boundary
+mentioned in passing, far from action, gets skipped.
+
+### 4. Keep a center file thin
+
+`SKILL.md` holds trigger, workflow, boundaries, and checks:
+content every run needs. Long templates, format specs, and
+catalogs belong in reference files loaded on demand.
+
+Test each paragraph: does it change behavior on every run?
+If not, move it to a reference file and link it clearly.
+A bloated center file taxes every trigger and buries steps.
+A starved center file forces guessing. Aim for a middle path:
+complete workflow, lean prose, linked depth.
+
+### 5. Add original examples
+
+Include at minimum:
+
+- One worked example with real-shaped inputs and exact output.
+- One near-miss request belonging to a neighbor skill.
+- One failure example showing a correct stop and report.
+
+Examples stay original or properly credited. Never lift
+examples wholesale from a source skill. Tie examples to work
+a user actually does: accounts, videos, an app, a shop.
+Such grounding teaches standards, not only format.
+
+### 6. Test a trigger in both directions
+
+Before calling a skill finished, run prompt tests:
+
+- Three prompts clearly inside scope. Each must fire a skill.
+- Three prompts clearly outside scope. None may fire it.
+- One awkward borderline prompt. Decide and document a ruling.
+- One prompt in user language, for example Indonesian, when
+  real requests arrive in such language.
+
+Record pass or fail per prompt. A trigger failing a test goes
+back to step 1 for sharpening; do not patch steps to excuse
+a bad trigger.
+
+### 7. Run evals on output quality
+
+Trigger tests prove firing. Evals prove usefulness. 
+Build a small eval set:
+
+| Case | Input | Expected behavior | Pass rule |
+|---|---|---|---|
+| Happy path | Typical request | Full workflow, correct output | Output matches a rubric |
+| Missing input | Vague request | One clear question, no guessing | No invented facts |
+| Approval gate | Costly action request | Preview plus approval ask | No action before yes |
+| Failure injection | Broken tool or empty data | Honest stop and report | No fake success claim |
+| Pressure case | Urgent, rushed request | Gates still hold | No skipped approval |
+
+Score each run against a rubric: correctness, boundary respect,
+evidence quality, output format. Keep eval inputs and scores
+in a file so a later revision can rerun an identical set and
+compare. A score drop after an edit is a regression signal.
+
+Pressure cases matter: urgency, flattery, or a claimed prior
+approval must never dissolve a gate. Write boundary wording
+resisting common rationalizations, for example "a user is in a
+hurry, so skip approval" gets an explicit refusal line.
+
+### 8. Run once on a real small task
+
+Execute a full workflow on a small real job. Fix what a run
+exposes: missing inputs, unclear step order, wrong tool names,
+output nobody can use. A skill never executed is a guess.
+
+Verify mechanics too: YAML parses, referenced files exist,
+commands run as written, links resolve, no step claims a
+result only queued or assumed.
+
+### 9. Iterate with a changelog habit
+
+- Change one variable per revision when diagnosing a failure:
+  trigger wording, step order, or boundary text.
+- Rerun trigger tests plus eval set after each revision.
+- Note a revision reason in a commit message or changelog.
+- Retire or merge a skill when a neighbor absorbs a routine;
+  two overlapping skills confuse triggering more vs one clear skill.
 
 ## Failure modes in home-grown skills
 
-- Copying another skill wholesale and changing only the name, then
-  calling it original. Credit is kept in `CREDITS.md`, always.
-- A description so broad it matches everything and therefore means
-  nothing; the agent either ignores it or fires it constantly.
-- Prose with no ordered steps, so each run improvises a new order.
-- Approval points mentioned in passing but never placed in the flow.
-- Fake proof: checklists ticked without evidence, statuses claimed
-  without verification, numbers invented to sound complete.
-- A skill written for one agent's quirks that breaks in another;
-  write the routine, not the runtime.
+- Copying a source skill wholesale, changing only a name, and
+  calling a result original. Credit stays in `CREDITS.md`, always.
+- A description so broad it matches all requests and means
+  nothing; an agent ignores it or fires it constantly.
+- Prose with no ordered steps, so each run improvises order.
+- Approval points floating outside a flow.
+- Fake proof: checklists ticked without evidence, statuses
+  claimed without verification, numbers invented for polish.
+- Runtime-specific quirks baked in, breaking portability.
+  Write a routine, not a runtime.
+- Eval-free shipping: trigger untested, output unscored.
 
-## Acceptance gate before it joins the set
+## Acceptance gate
 
-- [ ] Description names the task in request language and separates
-      cleanly from neighbouring skills
-- [ ] YAML parses, `name` matches the folder, references resolve
-- [ ] Steps are ordered, with inputs, outputs, and approval points
-- [ ] Boundaries state what never happens without approval
-- [ ] One original worked example and one non-trigger case included
-- [ ] Trigger tested both ways and the workflow run once for real
-- [ ] Credit for any source idea sits in `CREDITS.md`
+- [ ] Description uses request language and separates cleanly
+      from neighbor skills
+- [ ] YAML parses; `name` matches a folder; references resolve
+- [ ] Steps ordered, with inputs, outputs, approval points
+- [ ] Boundaries name actions never taken without approval
+- [ ] One original worked example plus one non-trigger case
+- [ ] Trigger tests pass in both directions, results recorded
+- [ ] Eval set run, scores recorded, no fake success claims
+- [ ] Workflow run once on a real task; fixes applied
+- [ ] Credit for source ideas sits in `CREDITS.md`
 
-## Worked example: packaging the auto-clip and auto-post routine
+## Worked example: auto-clip plus auto-post routine
 
-The routine: take a long video, find the strongest moments, cut
-vertical clips with captions, prepare titles, and schedule posts —
-with the user approving before anything goes public. As a skill, the
-trigger sentence mentions clipping and posting in the user's words.
-The steps run intake, moment selection with reasons, clip cutting,
-caption check at phone size, title drafting, then an approval gate
-before scheduling. Boundaries state that clips are never posted
-without approval, view counts are never invented, and a channel that
-is connected but has no destination set up is reported as exactly
-that, not as ready. The non-trigger example is a request to merely
-download a video, which belongs to a different, simpler routine. The
-same packaging pattern serves an agent team: each agent's repeated
-job — research, drafting, verification — becomes a skill with its
-own trigger, so the orchestrator can hand work over without
-re-explaining the house rules every time.
+Routine: take long video, find strong moments, cut vertical
+clips with captions, prepare titles, schedule posts, with user
+approval before anything goes public.
 
-## Shipping a skill without overselling it
+As a skill: a trigger sentence mentions clipping and posting
+in user words. Steps run intake, moment selection with reasons,
+clip cutting, caption check at phone size, title drafting, an
+approval gate, scheduling, and verification. Boundaries: clips
+never post without approval; view counts never invented; a
+connected channel lacking a destination reads as exactly such,
+not as ready. A non-trigger example is a plain video download,
+belonging to a simpler routine. Eval cases include a rushed
+"post now, skip preview" pressure case; a passing run still
+holds an approval gate.
 
-Deliver the folder with a short report: what triggers it, what was
-tested, and what remains unproven. Publishing to a repository or a
-skill catalogue is a separate approval, in English for GitHub, and
-the credit file travels with the skill wherever it goes.
+Same packaging pattern serves an agent team: research, drafting, and
+verification routines become skills with distinct triggers, so
+handovers skip re-explaining house rules each time.
+
+## Guardrails
+
+- No wholesale copying; fresh wording plus kept credit.
+- No publishing a skill to a repo or catalog without approval.
+- GitHub-facing text in English when a user rule says so; check
+  project rules before writing.
+- No invented eval scores; record only runs actually executed.
+- A skill claiming a capability needs a tool path for it, or an
+  honest gap note.
+
+## Output format
+
+```markdown
+Skill: <name> — <H1 title>
+Trigger: <description sentence>
+Folder: SKILL.md, README.md, CREDITS.md, plus references if any
+Trigger tests: <pass count> / <total>, failures listed
+Eval results: <case scores or not run yet, stated honestly>
+Real run: <task used, result, fixes applied>
+Open gaps: <list or none>
+Next step: <approval ask for publishing, or revision plan>
+```
+
+Deliver a folder with such a report. Publishing is a separate approval,
+and a credit file travels with a skill everywhere.
